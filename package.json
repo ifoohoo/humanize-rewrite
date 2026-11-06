@@ -1,0 +1,19 @@
+{
+  "name": "humanize-rewrite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Chinese rewriting methods resolved by agent-method-registry",
+  "author": "广州市风荷科技有限公司",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.22.2 <23"
+  },
+  "dependencies": {
+    "agent-method-registry": "0.3.0",
+    "yaml": "2.9.0"
+  },
+  "exports": {
+    "./resolver": "./skills/humanize-rewrite/scripts/resolve.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "catalog": { "id": "humanize-rewrite", "version": "0.1.0" },
+  "entries": [{
+    "ref": "humanize-rewrite",
+    "provider": { "scope": "plugin", "plugin": "humanize-rewrite", "skill": "skills/chinese-humanize-rewrite" },
+    "kind": "workflow",
+    "summary": "中文表达优化：默认由 Qwen 拟稿并由编辑者核对，可通过项目覆盖选择其他实现。",
+    "match": { "domains": ["zh-CN"], "artifactTypes": ["document", "user-story"], "intents": ["rewrite"] },
+    "accepts": ["source-text", "reader-brief", "editing-scope", "verified-facts"],
+    "produces": ["rewrite-candidate", "semantic-review"],
+    "sideEffects": ["write-project-artifacts", "external-state-change"]
+  }]
+}

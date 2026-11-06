@@ -1,0 +1,14 @@
+{
+  "name": "humanize-rewrite",
+  "owner": {
+    "name": "广州市风荷科技有限公司"
+  },
+  "plugins": [
+    {
+      "name": "humanize-rewrite",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Shared Chinese rewriting methods resolved by agent-method-registry"
+    }
+  ]
+}
