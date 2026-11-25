@@ -1,14 +1,45 @@
 {
   "schemaVersion": 1,
-  "catalog": { "id": "humanize-rewrite", "version": "0.1.0" },
-  "entries": [{
-    "ref": "humanize-rewrite",
-    "provider": { "scope": "plugin", "plugin": "humanize-rewrite", "skill": "skills/chinese-humanize-rewrite" },
-    "kind": "workflow",
-    "summary": "中文表达优化：默认由 Qwen 拟稿并由编辑者核对，可通过项目覆盖选择其他实现。",
-    "match": { "domains": ["zh-CN"], "artifactTypes": ["document", "user-story"], "intents": ["rewrite"] },
-    "accepts": ["source-text", "reader-brief", "editing-scope", "verified-facts"],
-    "produces": ["rewrite-candidate", "semantic-review"],
-    "sideEffects": ["write-project-artifacts", "external-state-change"]
-  }]
+  "catalog": {
+    "id": "humanize-rewrite",
+    "version": "0.1.1"
+  },
+  "entries": [
+    {
+      "ref": "humanize-rewrite",
+      "provider": {
+        "scope": "plugin",
+        "plugin": "humanize-rewrite",
+        "skill": "skills/shuorenhua"
+      },
+      "kind": "workflow",
+      "summary": "中文表达优化入口：默认由当前旗舰模型按 shuorenhua 与个人中文行文偏好直接编辑原稿；项目可通过 agent-methods.yaml 显式覆盖为 chinese-humanize-rewrite（Qwen 分节重写）或其他独立实现。",
+      "match": {
+        "domains": [
+          "zh-CN"
+        ],
+        "artifactTypes": [
+          "document",
+          "user-story"
+        ],
+        "intents": [
+          "rewrite"
+        ]
+      },
+      "accepts": [
+        "source-text",
+        "reader-brief",
+        "editing-scope",
+        "verified-facts"
+      ],
+      "produces": [
+        "rewrite-candidate",
+        "semantic-review"
+      ],
+      "sideEffects": [
+        "write-project-artifacts",
+        "external-state-change"
+      ]
+    }
+  ]
 }

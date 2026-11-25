@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Drift hints and exact machine-literal identities; never a semantic verdict."""
+"""比对原稿与改写候选稿中的数字、标识符、代码块、图片链接与表格结构变化线索；仅辅助审阅，不替代语义验收。
+<!-- @feature F-HR-002 -->
+"""
 import argparse
 from collections import Counter
 import json
@@ -26,7 +28,7 @@ def fenced_code(text):
 
 
 def image_targets(text):
-    # Markdown inline/reference images plus HTML img src; labels/captions remain editable.
+    # 提取 Markdown 行内图片、引用式图片与 HTML <img> 的目标地址；图片说明文字允许随正文改写。
     references = {m.group(1).strip().casefold(): m.group(2).strip("<>") for m in re.finditer(
         r'^ {0,3}\[([^\]]+)\]:\s*(<[^>]+>|\S+)', text, re.M)}
     images = []
@@ -59,7 +61,7 @@ def split_cells(line):
 
 
 def table_inventory(text):
-    """GFM pipe tables: header identity and row widths, not prose cell values."""
+    """提取 GFM 竖线表格的表头字段与每行单元格列数，不锁定单元格内的自然语言叙述。"""
     lines = text.splitlines()
     tables = []
     i = 0
@@ -97,15 +99,15 @@ def compare(source, rewritten):
         "tables_before": table_inventory(source), "tables_after": table_inventory(rewritten),
         "headings_before": re.findall(r'^#{1,6}\s+(.+)$', source, re.M),
         "headings_after": re.findall(r'^#{1,6}\s+(.+)$', rewritten, re.M),
-        "interpretation": "标题可以改写、合并与重排；表格可重组。数量相等不能证明身份相同，身份相同也不能证明条件、例外或归属正确。逐项返回原文和用户修正核对。",
-        "scope": "抽取常见Markdown代码块、链接、图片与管道表格及HTML图片；复杂HTML、嵌套括号路径、图内文字等需主调用模型检查。",
+        "interpretation": "说明：标题允许改写、合并或重排，表格在默认策略下也可重组。计数一致不代表具体标识未变，标识一致也不代表前提条件、例外边界或责任主体正确；请逐项对照原稿与用户裁决完成语义核对。",
+        "scope": "覆盖范围：抽取标准 Markdown 围栏代码块、超链接、图片、竖线表格及 HTML <img> 地址；复杂内嵌 HTML、多层嵌套括号链接、图内文字及业务因果仍需主调用模型逐项核查。",
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="列出身份/字段/标题变化线索，不签发语义通过")
-    ap.add_argument("origin", type=Path)
-    ap.add_argument("rewritten", type=Path)
+    ap = argparse.ArgumentParser(description="对比原稿与改写候选稿的数字、标识符、代码、图片与表格变化线索（仅作核对辅助，不代表语义验收通过）")
+    ap.add_argument("origin", type=Path, help="改写前的原始 Markdown 文件路径")
+    ap.add_argument("rewritten", type=Path, help="改写后的候选 Markdown 文件路径")
     args = ap.parse_args()
     try:
         result = compare(args.origin.read_text(encoding="utf-8"), args.rewritten.read_text(encoding="utf-8"))

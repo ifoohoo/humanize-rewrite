@@ -1,10 +1,14 @@
-"""Focused behavior checks; real Qwen trials are recorded separately by the caller."""
+"""Focused behavior checks; real Qwen trials are recorded separately by the caller.
+<!-- @feature F-HR-002 -->
+"""
 from contextlib import redirect_stderr, redirect_stdout
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
 import os
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 import urllib.error
@@ -166,6 +170,67 @@ class RewriteTests(unittest.TestCase):
         self.assertEqual(data["candidate_to_refine"], draft.read_text())
         self.assertEqual(data["review_feedback"], feedback.read_text())
         self.assertEqual(data["current_source"], self.source.read_text())
+
+    def test_rejects_non_http_endpoint_without_calling_model(self):
+        for bad_url in [
+            "file:///etc/passwd",
+            "http://user:pass@example.invalid/v1",
+            "https://example.invalid/v1?secret=1",
+        ]:
+            with self.subTest(bad_url=bad_url), patch.dict(os.environ, {"LLM_BASE_URL": bad_url}):
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with patch.object(rewrite, "call_chat") as call, redirect_stdout(stdout), redirect_stderr(stderr):
+                    code = rewrite.main(self.args())
+                self.assertEqual(code, 2)
+                call.assert_not_called()
+                self.assertNotIn(bad_url, stderr.getvalue())
+
+    def test_blocks_http_redirect_to_prevent_credential_leak(self):
+        captured = {"redirected": False}
+
+        class RedirectHandler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                if self.path == "/v1/chat/completions":
+                    self.send_response(302)
+                    self.send_header("Location", f"http://127.0.0.1:{target.server_address[1]}/trap")
+                    self.end_headers()
+                    return
+                captured["redirected"] = True
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        target = HTTPServer(("127.0.0.1", 0), RedirectHandler)
+        thread = threading.Thread(target=target.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with patch.dict(os.environ, {"LLM_BASE_URL": f"http://127.0.0.1:{target.server_address[1]}/v1"}):
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with redirect_stdout(stdout), redirect_stderr(stderr):
+                    code = rewrite.main(self.args())
+            self.assertEqual(code, 3)
+            self.assertFalse(captured["redirected"])
+        finally:
+            target.shutdown()
+            target.server_close()
+
+    def test_redacts_unicode_escaped_api_key_in_response(self):
+        escaped_secret = "".join(f"\\u{ord(ch):04x}" for ch in "test-private-secret")
+        raw_json = (
+            '{"model":"qwen3-30b-a3b-instruct-2507","choices":[{"message":{"content":"'
+            + "## 新标题\\n\\n保留真实规则与边界说明。" + escaped_secret
+            + '"},"finish_reason":"stop"}],"usage":{"total_tokens":1}}'
+        )
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch.object(rewrite, "call_chat", return_value=raw_json), redirect_stdout(stdout), redirect_stderr(stderr):
+            code = rewrite.main(self.args())
+        self.assertEqual(code, 3)
+        meta = self.metadata()
+        self.assertTrue(meta["credential_redacted"])
+        self.assertNotIn("test-private-secret", self.out.read_text())
+        self.assertNotIn("test-private-secret", (self.evidence / "response.json").read_text())
 
 
 if __name__ == "__main__":

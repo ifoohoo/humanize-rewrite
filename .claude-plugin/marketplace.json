@@ -7,7 +7,7 @@
     {
       "name": "humanize-rewrite",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Shared Chinese rewriting methods resolved by agent-method-registry"
     }
   ]

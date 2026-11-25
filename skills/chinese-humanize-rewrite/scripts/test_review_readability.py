@@ -1,4 +1,6 @@
-"""Direct optional-review contracts; these tests do not measure an LLM's judgment."""
+"""Direct optional-review contracts; these tests do not measure an LLM's judgment.
+<!-- @feature F-HR-002 -->
+"""
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
@@ -180,10 +182,26 @@ class ReadabilityReviewTests(unittest.TestCase):
 
     def test_existing_result_cannot_be_overwritten(self):
         self.out.write_text("keep previous")
-        code, _, _, call = self.invoke()
+        code, _, stderr, call = self.invoke()
         self.assertEqual(code, 2)
         call.assert_not_called()
         self.assertEqual(self.out.read_text(), "keep previous")
+        err_payload = json.loads(stderr.strip())
+        self.assertEqual(err_payload["status"], "failed")
+        self.assertEqual(err_payload["reason"], "output_conflict")
+        self.assertIn("--out", err_payload["message"])
+
+    def test_invalid_arguments_report_reason_and_fix_example(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch.object(review, "call_chat") as call, redirect_stdout(stdout), redirect_stderr(stderr):
+            code = review.main(self.args() + ["--timeout", "0"])
+        self.assertEqual(code, 2)
+        call.assert_not_called()
+        err_payload = json.loads(stderr.getvalue().strip())
+        self.assertEqual(err_payload["status"], "failed")
+        self.assertEqual(err_payload["reason"], "invalid_arguments")
+        self.assertIn("--timeout", err_payload["message"])
+        self.assertIn("--max-tokens", err_payload["message"])
 
     def test_local_http_uses_configured_service_and_keeps_key_out_of_record(self):
         observed = {}
