@@ -10,7 +10,7 @@
 2. **用一套机器套话换另一套机器套话**：缺乏作者亲笔材料约束时，小模型往往加入空洞的过渡句、排比词或同义词替换，表面通顺，细读却增加了理解负担，主控智能体还得逐节返工核对。
 3. **割裂业务推理与中文表达**：把事情讲清楚的前提是先理顺“谁在什么条件下做什么、带来什么结果”，单靠末端换词无法补齐正文中缺失的处境和因果。
 
-因此，当前本地版本将默认实现切换为 `shuorenhua`：不再调用外部小模型洗稿，而是由正在工作的旗舰大模型直接读取随包提供的[中文行文偏好](skills/shuorenhua/references/chinese-style.md)，在完整上下文中一次完成编辑与语义核对。`chinese-humanize-rewrite`（基于 Qwen 的分节顺序重写）仅保留为可由项目显式覆盖的独立备选方法；两套方法互不串联，也不叠加彼此的步骤约束。（注：公开发布的 `v0.1.0` 历史固定标签仍保持发布时的原始配置。）
+因此，本项目将默认实现设为 `shuorenhua`：不再调用外部小模型洗稿，而是由正在工作的旗舰大模型直接读取随包提供的[中文行文偏好](skills/shuorenhua/references/chinese-style.md)，在完整上下文中一次完成编辑与语义核对。`chinese-humanize-rewrite`（基于 Qwen 的分节顺序重写）仅作为独立备选方法保留，供有特定需要的项目显式覆盖；两套方法各自独立闭环，互不串联，也不叠加彼此的步骤约束。
 
 ## 默认方法怎样把技术与业务文稿写顺
 
@@ -39,11 +39,11 @@ python3 skills/chinese-humanize-rewrite/scripts/rewrite.py --help
 - `skills/chinese-humanize-rewrite/`：可选的 Qwen 大纲审核与逐节重写实现，包含开放式可读性审阅与字面值漂移检查脚本。
 - `skills/humanize-rewrite-setup/`：环境只读诊断、本地安装指引与项目级方法覆盖接入技能。
 
-`resolve.mjs` 通过 `agent-method-registry@0.3.0` 完成目录校验、项目覆盖合并与提供方文件核验，支持 `codex`、`claude-code`（兼容 `claude`）、`antigravity`（兼容 `antigravity-ide`、`agy`）、`kimi`（兼容 `kimi-code`）、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor`、`deepseek-harness`（兼容 `dsh`）宿主标识，支持 `--help` / `-h` 查看命令行参数说明，并在缺少外部 `yaml` 依赖包时自动启用内置轻量 YAML/JSON 解析回退。`protocol: registry-v1` 仅代表目录解析与本地入口文件核验通过，不宣称具备 v2 的运行锁或资格证明。
+`resolve.mjs` 通过 `agent-method-registry@0.3.0` 完成目录校验、项目覆盖合并与提供方文件核验，支持 `--help` / `-h` 查看参数说明，并在缺少外部 `yaml` 包时自动启用内置的轻量 YAML/JSON 解析回退。受支持的宿主标识包括 `codex`、`claude-code`（兼容 `claude`）、`antigravity`（兼容 `antigravity-ide`、`agy`）、`kimi`（兼容 `kimi-code`）、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor` 与 `deepseek-harness`（兼容 `dsh`）。返回结果中的 `protocol: registry-v1` 仅表示目录解析与本地入口文件核验通过，不宣称具备 v2 协议的运行锁或资格证明。
 
 ## 安装与项目级覆盖
 
-公开发行版通过 GitHub 仓库 `ifoohoo/humanize-rewrite`（当前公开标签 `v0.1.1`，自带同名 marketplace 与 plugin）分发，未发布至 npm。运行环境需满足 Node.js `>=22.22.2 <23`。
+公开发行版通过 GitHub 仓库 `ifoohoo/humanize-rewrite`（当前公开标签 `v0.1.2`，自带同名 marketplace 与 plugin）分发，未发布至 npm。运行环境需满足 Node.js `>=22.22.2 <23`。
 
 1. **Codex 插件安装**：
    ```bash
@@ -68,6 +68,6 @@ python3 skills/chinese-humanize-rewrite/scripts/rewrite.py --help
 - `npm run test:python`：验证 `chinese-humanize-rewrite` 的请求构造、机器字面值保护与凭据脱敏边界。
 - `npm run check:foundation`：运行 Foundation 0.39.0 闭世界工程、契约与许可证一致性检查。
 
-本项目新增代码与文档采用 Apache-2.0 许可证；`skills/shuorenhua/` 保留原作者 MrGeDiao 的 MIT 许可证与归属声明，详见 `skills/shuorenhua/LICENSE` 与 `NOTICE`。跨仓滚动实施四层文本重写的复用规范见 [`docs/four-layer-rewrite-guide.md`](docs/four-layer-rewrite-guide.md)。
+本项目新增代码与文档采用 Apache-2.0 许可证；`skills/shuorenhua/` 保留原作者 MrGeDiao 的 MIT 许可证与归属声明，详见 `skills/shuorenhua/LICENSE` 与 `NOTICE`。
 
 Licensed under Apache-2.0 by 广州市风荷科技有限公司.

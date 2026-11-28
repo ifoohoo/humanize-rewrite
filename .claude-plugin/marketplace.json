@@ -7,8 +7,8 @@
     {
       "name": "humanize-rewrite",
       "source": "./",
-      "version": "0.1.1",
-      "description": "Shared Chinese rewriting methods resolved by agent-method-registry"
+      "version": "0.1.2",
+      "description": "通过 agent-method-registry 解析并执行中文表达优化与文风重写方法"
     }
   ]
 }

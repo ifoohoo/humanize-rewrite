@@ -12,7 +12,7 @@ description: 诊断并接入 humanize-rewrite 共享入口与中文表达实现�
 
 ## 一、默认安装与运行环境准备
 
-公开版本 `humanize-rewrite`（当前公开标签 `v0.1.1`）通过 GitHub 仓库 `ifoohoo/humanize-rewrite` 分发，自带同名 marketplace 与 plugin，未发布至 npm。
+公开版本 `humanize-rewrite`（当前公开标签 `v0.1.2`）通过 GitHub 仓库 `ifoohoo/humanize-rewrite` 分发，自带同名 marketplace 与 plugin，未发布至 npm。
 
 1. **宿主插件安装**：
    - Codex 用户依次执行：
@@ -27,7 +27,7 @@ description: 诊断并接入 humanize-rewrite 共享入口与中文表达实现�
    npm ci --omit=dev --ignore-scripts --no-audit --no-fund
    ```
 3. **包内组件与本地软链接规则**：
-   包内 `skills/` 目录同时包含共享入口 `humanize-rewrite`、默认原稿编辑方法 `shuorenhua`、可选 Qwen 重写方法 `chinese-humanize-rewrite` 以及本接入技能 `humanize-rewrite-setup`；Registry v1 目录清单位于 `skills/humanize-rewrite/registry/catalog.json`。（注：当前本地工作区 `humanize-rewrite-workspace` 默认指向 `shuorenhua`；历史公开标签 `v0.1.0` 保持发布时的原始配置。）
+   包内 `skills/` 目录同时包含共享入口 `humanize-rewrite`、默认原稿编辑方法 `shuorenhua`、可选 Qwen 重写方法 `chinese-humanize-rewrite` 以及本接入技能 `humanize-rewrite-setup`；Registry v1 目录清单位于 `skills/humanize-rewrite/registry/catalog.json`。
    若采用本地软链接方式接入宿主技能目录，必须将四个技能子目录一同链接指向完整包内的真实目录，保留同级目录与依赖结构，**禁止只单独复制 `humanize-rewrite` 分发器**。目标路径已有内容时先核对来源：指向同一源目录则直接保留；来自其他位置则先向用户报告，未经确认不覆盖。
 4. **按所选方法核对模型环境变量**：
    先解析出当前项目实际命中的方法，再核对该方法的配置要求：
@@ -53,7 +53,7 @@ overrides:
 
 ## 三、验证解析结果与诊断汇报模板
 
-从本技能目录运行解析脚本（将 `--host` 替换为当前宿主，支持 `codex`、`claude-code`［兼容 `claude`］、`antigravity`［兼容 `antigravity-ide`、`agy`］、`kimi`［兼容 `kimi-code`］、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor`、`deepseek-harness`［兼容 `dsh`］），核对退出码为 `0` 且返回的 `skillPath` 与预期技能一致：
+从本技能目录运行解析脚本（将 `--host` 替换为当前宿主，支持 `codex`、`claude-code`（兼容 `claude`）、`antigravity`（兼容 `antigravity-ide`、`agy`）、`kimi`（兼容 `kimi-code`）、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor`、`deepseek-harness`（兼容 `dsh`）），核对退出码为 `0` 且返回的 `skillPath` 与预期技能一致：
 
 ```bash
 node ../humanize-rewrite/scripts/resolve.mjs --project-root /absolute/project/path --host codex

@@ -23,7 +23,7 @@ description: 通过 agent-method-registry 解析当前项目的中文表达方�
 
 ## 二、解析当前项目的方法入口
 
-在本技能目录下执行以下命令（将 `--host` 设为当前宿主名称，支持 `codex`、`claude-code`［兼容 `claude`］、`antigravity`［兼容 `antigravity-ide`、`agy`］、`kimi`［兼容 `kimi-code`］、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor`、`deepseek-harness`［兼容 `dsh`］）。该命令只读取目录与项目覆盖配置，不调用模型，也不修改原稿：
+在本技能目录下执行以下命令，将 `--host` 设为当前宿主标识。受支持的宿主包括 `codex`、`claude-code`（兼容 `claude`）、`antigravity`（兼容 `antigravity-ide`、`agy`）、`kimi`（兼容 `kimi-code`）、`qoder`、`codebuddy`、`workbuddy`、`grok`、`cursor` 与 `deepseek-harness`（兼容 `dsh`）。该命令只读取注册目录与项目覆盖配置，不调用模型，也不修改原稿：
 
 ```bash
 node scripts/resolve.mjs --project-root /absolute/project/path --host codex
@@ -31,8 +31,8 @@ node scripts/resolve.mjs --project-root /absolute/project/path --host codex
 
 核对命令退出码是否为 `0` 且输出 JSON 中 `ok` 为 `true`：
 
-- **解析成功**：完整读取返回字段 `skillPath` 所指向的 `SKILL.md`，并按其指示加载所需参考文件，严禁只凭技能名称猜测步骤。`protocol: registry-v1` 表示已完成目录合并与本地入口文件核验，不代表具备 v2 协议的运行锁或信任证明。
-- **覆盖规则与异常处理**：默认目录位于 `registry/catalog.json`；若项目根目录存在 `agent-methods.yaml`，解析器会自动合并该覆盖（也可通过 `--overlay` 指定覆盖文件）。一旦遇到方法被禁用、入口文件缺失、覆盖配置损坏、重复注册或递归指向本入口，必须向调用方报告原始错误并停止本次表达步骤，禁止绕过报错私自回退到默认方法。
+- **解析成功**：完整读取返回字段 `skillPath` 所指向的 `SKILL.md`，并按其指示加载所需参考文件，严禁只凭技能名称猜测步骤。返回字段 `protocol: registry-v1` 表示已完成目录合并与本地入口文件核验，不代表具备 v2 协议的运行锁或信任证明。
+- **覆盖规则与异常处理**：默认目录位于 `registry/catalog.json`；若项目根目录存在 `agent-methods.yaml`（兼容 `.yml` 或 `.json`，且同一目录下不得并存多个覆盖文件），解析器会自动合并该配置，也可通过 `--overlay` 显式指定路径。一旦遇到方法被禁用、入口文件缺失、覆盖配置损坏、重复注册或递归指向本入口，必须向调用方报告原始错误并停止本次表达步骤，禁止绕过报错私自回退到默认方法。
 - **环境准备**：首次接入环境、排查宿主能力缺口或注册其他实现时，读取 [接入说明](../humanize-rewrite-setup/SKILL.md)。若当前宿主不在上述支持列表中，如实报告缺口，不冒用其他宿主名称。
 
 ## 三、执行编辑与候选核对返回
