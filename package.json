@@ -1,6 +1,6 @@
 {
   "name": "humanize-rewrite",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "description": "通过 agent-method-registry 解析并执行中文表达优化与文风重写方法（默认采用 shuorenhua 结合个人中文行文偏好，支持项目级覆盖）",

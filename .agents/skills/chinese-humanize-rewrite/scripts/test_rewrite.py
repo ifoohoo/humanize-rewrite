@@ -1,5 +1,5 @@
 """Focused behavior checks; real Qwen trials are recorded separately by the caller.
-<!-- @feature F-HR-002 -->
+<!-- @feature F-HR-003 @scenario S-004 -->
 """
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, HTTPServer

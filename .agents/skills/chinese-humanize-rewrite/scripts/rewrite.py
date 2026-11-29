@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """每次调用仅向 Qwen 请求生成一份大纲、单节初稿或单节修订候选；所有输出均待主调用模型审阅接受，绝不覆盖原稿。
-<!-- @feature F-HR-002 -->
+<!-- @feature F-HR-003 @scenario S-004 -->
 """
 import argparse
 import hashlib
@@ -55,7 +55,7 @@ def parser():
     ap = argparse.ArgumentParser(description="单次调用 Qwen 生成全文大纲或小节候选稿；语义审核与最终接受由主调用模型完成")
     ap.add_argument("input", type=Path, help="outline 阶段传入完整原稿；section / refine 阶段传入当前小节的原始材料")
     ap.add_argument("--stage", required=True, choices=STAGES, help="执行阶段：outline（大纲）、section（小节初稿）或 refine（按审阅意见修订）")
-    ap.add_argument("--brief", required=True, type=Path, help="读者合同 JSON 文件，须包含 role、reader、task 三个非空字符串")
+    ap.add_argument("--brief", required=True, type=Path, help="读者背景与阅读目标 JSON 文件，须包含 role、reader、task 三个非空字符串")
     ap.add_argument("--decisions", type=Path, help="用户最新裁决或修正文件；调用前须已同步更新到审核大纲中")
     ap.add_argument("--outline", type=Path, help="经主调用模型审核并合并用户裁决后的全文大纲（section / refine 必填）")
     ap.add_argument("--unit", type=Path, help="当前完整语义单元的范围、目标与边界说明文件（section / refine 必填）")
@@ -90,7 +90,7 @@ def prepare(args):
         if args.earlier_summary and not args.previous:
             raise ValueError("使用 --earlier-summary 时仍必须通过 --previous 传入紧邻的上一节接受稿全文")
     elif args.previous or args.first_section or args.outline or args.unit or args.earlier_summary:
-        raise ValueError("outline 阶段只接收完整原稿、读者合同与用户修正，请勿传入分节参数（--outline / --unit / --previous 等）")
+        raise ValueError("outline 阶段只接收完整原稿、读者背景与阅读目标、用户修正，请勿传入分节参数（--outline / --unit / --previous 等）")
     if args.stage == "refine" and (not args.draft or not args.feedback):
         raise ValueError("refine 阶段必须同时提供 --draft（待修订候选）和 --feedback（审阅修改意见）")
     if args.stage != "refine" and (args.draft or args.feedback):

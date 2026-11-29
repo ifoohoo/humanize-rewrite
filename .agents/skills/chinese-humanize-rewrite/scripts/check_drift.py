@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """比对原稿与改写候选稿中的数字、标识符、代码块、图片链接与表格结构变化线索；仅辅助审阅，不替代语义验收。
-<!-- @feature F-HR-002 -->
+<!-- @feature F-HR-003 @scenario S-004 -->
 """
 import argparse
 from collections import Counter

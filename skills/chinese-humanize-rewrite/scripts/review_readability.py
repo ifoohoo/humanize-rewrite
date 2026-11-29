@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """可选的开放式中文可读性初审工具：将模型指出的阅读障碍定位回原稿行号，作为待裁决观察记录保存。
-<!-- @feature F-HR-002 -->
+<!-- @feature F-HR-003 @scenario S-004 -->
 """
 import argparse
 from datetime import datetime, timezone

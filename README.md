@@ -43,7 +43,7 @@ python3 skills/chinese-humanize-rewrite/scripts/rewrite.py --help
 
 ## 安装与项目级覆盖
 
-公开发行版通过 GitHub 仓库 `ifoohoo/humanize-rewrite`（当前公开标签 `v0.1.2`，自带同名 marketplace 与 plugin）分发，未发布至 npm。运行环境需满足 Node.js `>=22.22.2 <23`。
+公开发行版通过 GitHub 仓库 `ifoohoo/humanize-rewrite`（当前公开标签 `v0.1.3`，自带同名 marketplace 与 plugin）分发，未发布至 npm。运行环境需满足 Node.js `>=22.22.2 <23`。
 
 1. **Codex 插件安装**：
    ```bash
