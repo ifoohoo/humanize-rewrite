@@ -52,6 +52,64 @@
 
 术语、数字和运行行为都正常。不能为了去“工程师腔”把它改成含糊的生活化解释。
 
+## 短文本与标题不要省字造暗号
+
+原文：
+> 1. 零收据防假净；2. 未决驳回防洗绿；3. 写后置脏
+
+改写：
+> 1. 尚未在本机跑过测试时，禁止误标为已通过
+> 2. 存在未修改的退回意见时，禁止放行通过
+> 3. 写入新改动后，必须把之前的验收状态重新标为未验证
+
+列表条目与测试标题宁可多写 6～10 个自然汉字，也要把触发条件、操作对象和禁止边界说清楚，不生造无人能懂的四字或五字复合暗号。
+
+## 一条只讲清一个场景，不用顿号硬塞长串
+
+原文：
+> - 验证宿主识别与别名归一/覆盖配置防回退/悬空软链接报错及自指递归拦截
+
+改写：
+> - 传入已支持的宿主名称或别名时，必须解析出对应的技能文件
+> - 覆盖配置指向的技能目录缺失或软链接损坏时，必须直接报错退出，不能回退到默认方法
+> - 覆盖配置把共享入口指向自身时，必须立即拦截并提示自指错误
+
+面向人读的验收项与需求项坚持“一条讲清一个场景与预期结果”，不把 3 个以上互不相干的检查点用顿号和斜杠拼成单行长串，拆分时必须保留全部原有检查点。
+
+## 面向非开发者的界面文案改用任务语言
+
+原文：
+> 请在当前 host 的 repo 下选择待处置的 artifact 与 slice（需满足目标 ABI），并核对 `.agents/skills/` 中的 `agent-methods.yaml` 配置。
+
+改写：
+> 请在当前宿主对应的子仓下，选择待处置的制品和交付分片（需满足接口兼容规范要求），并核对 `.agents/skills/` 中的 `agent-methods.yaml` 配置。
+
+面向非平台开发者的界面引导语中，`host`、`repo`、`artifact`、`slice` 与 `ABI` 分别改为“宿主”“子仓”“制品”“交付分片”和“接口兼容规范”；同时，反引号内的路径 `.agents/skills/` 与文件名 `agent-methods.yaml` 属于代码字面值，原样保留不改。
+
+## 列表与关联项主视觉直呼业务名称，保留机器寻址与重名消歧
+
+原文（无重名常规条目与同名碰撞条目混在同一列表）：
+> - `<li data-req-id="REQ-002" data-rel-path="docs/req/session-renew.md">REQ-002 [docs/req/session-renew.md] 登录态自动续期</li>`
+> - `<li data-req-id="REQ-008" data-rel-path="docs/req/v7-timeout.md">REQ-008 执行超时收敛</li>`
+> - `<li data-req-id="REQ-011" data-rel-path="docs/req/v8-timeout.md">REQ-011 执行超时收敛</li>`
+
+改写：
+> - `<li data-req-id="REQ-002" data-rel-path="docs/req/session-renew.md" title="REQ-002 | docs/req/session-renew.md">登录态自动续期</li>`
+> - `<li data-req-id="REQ-008" data-rel-path="docs/req/v7-timeout.md" title="REQ-008 | docs/req/v7-timeout.md">执行超时收敛（#REQ-008）</li>`
+> - `<li data-req-id="REQ-011" data-rel-path="docs/req/v8-timeout.md" title="REQ-011 | docs/req/v8-timeout.md">执行超时收敛（v8）</li>`
+
+没有重名碰撞的条目，主视觉直接显示“登录态自动续期”，不再把 `REQ-002` 和文件路径摆在主视觉位；HTML 上的 `data-req-id`、`data-rel-path` 等机器寻址属性原样保留，并通过 `title` 悬停透出内部编号与路径。同列表内出现重名的两条“执行超时收敛”，则追加 `（#REQ-008）`、`（v8）` 等轻量消歧后缀区分。
+
+## 变更与任务记录讲清改动因果，不拿文件路径清单充数
+
+原文（任务说明已核实原因，但界面摘要直接铺出编号与路径）：
+> - `CHG-004`：修改 `skills/shuorenhua/SKILL.md`、`skills/shuorenhua/references/chinese-style.md`、`test/registry.test.mjs`（背景：解决列表主视觉堆满内部编号与变更摘要只列路径的问题）
+
+改写：
+> - 统一列表业务实名展示与变更因果说明规则，避免内部编号和原始路径挤占主视觉（具体涉及文件路径：`skills/shuorenhua/SKILL.md`、`skills/shuorenhua/references/chinese-style.md`、`test/registry.test.mjs`，收入默认折叠诊断区）
+
+主视觉直接交代“为什么改、改了什么能力范围”，具体文件路径字面值一字不改并收入默认折叠诊断区。如果原稿只列出一串文件路径而没有任何已核实的改动原因，编辑者不得凭文件名编造原因，应退回作者补齐。
+
 ## 英文保留原有关系
 
 Original:

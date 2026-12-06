@@ -21,7 +21,7 @@ description: 诊断并接入 humanize-rewrite 共享入口与中文表达实现�
 ### 1. 输入参数与核查对象
 
 - **目标项目信息**：项目根目录路径（`--project-root`）与当前宿主标识（`--host`）。
-- **包与插件资产**：公开版本 `humanize-rewrite`（当前公开标签 `v0.1.3`）通过 GitHub 仓库 `ifoohoo/humanize-rewrite` 分发，自带同名 marketplace 与 plugin，未发布至 npm。包内 `skills/` 同级包含四个目录：`humanize-rewrite`（共享入口）、`shuorenhua`（默认直接编校方法）、`chinese-humanize-rewrite`（可选 Qwen 重写方法）与 `humanize-rewrite-setup`（本接入技能），以及 `skills/humanize-rewrite/registry/catalog.json`（`registry-v1` 目录清单）。
+- **包与插件资产**：公开版本 `humanize-rewrite`（当前公开标签 `v0.1.4`）通过 GitHub 仓库 `ifoohoo/humanize-rewrite` 分发，自带同名 marketplace 与 plugin，未发布至 npm。包内 `skills/` 同级包含四个目录：`humanize-rewrite`（共享入口）、`shuorenhua`（默认直接编校方法）、`chinese-humanize-rewrite`（可选 Qwen 重写方法）与 `humanize-rewrite-setup`（本接入技能），以及 `skills/humanize-rewrite/registry/catalog.json`（`registry-v1` 目录清单）。
 - **运行约束与环境变量**：Node.js 版本须满足 `package.json` 中的 `engines.node`（`>=22.22.2 <23`）。默认方法 `shuorenhua` 无需配置外部模型服务；显式切换到 `chinese-humanize-rewrite` 时，须检查 `LLM_BASE_URL` 与 `LLM_API_KEY`（默认模型 `qwen3-30b-a3b-instruct-2507`），若启用开放式可读性审阅则另查 `READABILITY_REVIEW_BASE_URL`、`READABILITY_REVIEW_MODEL` 与 `READABILITY_REVIEW_API_KEY`。
 - **项目覆盖对象**：项目根目录的 `agent-methods.yaml`（兼容 `.yml` 或 `.json`，同一目录下仅允许存在一份）。
 
